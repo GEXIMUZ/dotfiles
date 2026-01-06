@@ -1,0 +1,9 @@
+[StreamInputs]
+inputDevice=alsa_input.usb-046d_HD_Pro_Webcam_C920-02.analog-stereo
+
+[StreamOutputs]
+outputDevice=alsa_output.usb-Logitech_PRO_X_2_LIGHTSPEED_0000000000000000-00.analog-stereo
+
+[Window]
+height=1392
+width=856
