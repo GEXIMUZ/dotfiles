@@ -22,6 +22,16 @@ fi
 echo "Installing packages..."
 yay -S --needed - < "$ROOT_DIR/packages.txt"
 
+# Add user to expected groups
+EXPECTED_GROUPS=(
+    sys network i2c docker nopasswdlogin rfkill users video storage lp input audio wheel
+)
+for grp in "${EXPECTED_GROUPS[@]}"; do
+    if getent group "$grp" >/dev/null 2>&1; then
+        sudo usermod -aG "$grp" "$USER"
+    fi
+done
+
 # Copy configs
 echo "Restoring configurations..."
 mkdir -p "$HOME/.config"
@@ -37,6 +47,58 @@ if [ -f "$ROOT_DIR/.bash_profile" ]; then cp -a "$ROOT_DIR/.bash_profile" "$HOME
 echo "Restoring fonts and icons..."
 mkdir -p "$HOME/.local/share"
 cp -a "$ROOT_DIR/.local/share/." "$HOME/.local/share/"
+
+# Enable system services if available
+SYSTEM_UNITS=(
+    grub-btrfs-snapper.path
+    ananicy-cpp.service
+    avahi-daemon.service
+    bluetooth.service
+    bpftune.service
+    docker.service
+    NetworkManager-dispatcher.service
+    NetworkManager-wait-online.service
+    NetworkManager.service
+    ollama.service
+    sddm.service
+    sshd.service
+    systemd-oomd.service
+    systemd-resolved.service
+    systemd-timesyncd.service
+    ufw.service
+    avahi-daemon.socket
+    systemd-oomd.socket
+    systemd-resolved-monitor.socket
+    systemd-resolved-varlink.socket
+    systemd-userdbd.socket
+    remote-fs.target
+    fstrim.timer
+    snapper-cleanup.timer
+)
+for unit in "${SYSTEM_UNITS[@]}"; do
+    if systemctl list-unit-files "$unit" >/dev/null 2>&1; then
+        sudo systemctl enable --now "$unit" || true
+    fi
+done
+
+# Enable user services if available
+USER_UNITS=(
+    arch-update-tray.service
+    psd.service
+    wireplumber.service
+    xdg-user-dirs.service
+    ydotool.service
+    gnome-keyring-daemon.socket
+    p11-kit-server.socket
+    pipewire-pulse.socket
+    pipewire.socket
+    arch-update.timer
+)
+for unit in "${USER_UNITS[@]}"; do
+    if systemctl --user list-unit-files "$unit" >/dev/null 2>&1; then
+        systemctl --user enable --now "$unit" || true
+    fi
+done
 
 # Set default shell to fish if available
 if command -v fish &> /dev/null; then

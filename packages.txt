@@ -33,7 +33,6 @@ cachyos-kernel-manager
 cachyos-keyring
 cachyos-micro-settings
 cachyos-mirrorlist
-cachyos-niri-settings
 cachyos-nord-gtk-theme-git
 cachyos-packageinstaller
 cachyos-plymouth-bootanimation
@@ -169,7 +168,6 @@ network-manager-applet
 networkmanager-openvpn
 nfs-utils
 nilfs-utils
-niri
 nmap
 noto-color-emoji-fontconfig
 noto-fonts
