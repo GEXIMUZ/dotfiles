@@ -12,7 +12,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
     set fish_greeting
 
     # Fastfetch with custom logo
-    fastfetch --logo /home/gexz/Pictures/gexz.png --logo-height 18
+    fastfetch --logo ~/Pictures/gexz.png --logo-height 18
 
     # Use starship
     starship init fish | source

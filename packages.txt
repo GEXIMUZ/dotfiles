@@ -26,8 +26,6 @@ btrfs-progs
 cachy-update
 cachyos-alacritty-config
 cachyos-fish-config
-cachyos-gaming-applications
-cachyos-gaming-meta
 cachyos-grub-theme
 cachyos-hello
 cachyos-hooks
@@ -49,7 +47,6 @@ cantarell-fonts
 capitaine-cursors
 chromium
 chwd
-cockatrice
 cpio
 cpupower
 cryptsetup
@@ -278,7 +275,6 @@ vlc-plugins-all
 vte3
 vulkan-radeon
 wal-telegram-git
-waybar
 waypaper
 whatsie
 which
