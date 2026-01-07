@@ -26,6 +26,8 @@ btrfs-progs
 cachy-update
 cachyos-alacritty-config
 cachyos-fish-config
+cachyos-gaming-applications
+cachyos-gaming-meta
 cachyos-grub-theme
 cachyos-hello
 cachyos-hooks
