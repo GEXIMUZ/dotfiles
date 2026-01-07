@@ -107,7 +107,7 @@ hyprshade
 illogical-impulse-audio
 illogical-impulse-backlight
 illogical-impulse-basic
-illogical-impulse-bibata-modern-classic-bin
+bibata-cursor-theme
 illogical-impulse-fonts-themes
 illogical-impulse-gtk
 illogical-impulse-hyprland
