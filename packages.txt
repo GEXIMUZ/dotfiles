@@ -192,8 +192,6 @@ paru
 perl
 pipewire-alsa
 pkgfile
-plasma-browser-integration
-plasma-workspace
 plocate
 plymouth
 poppler-glib
@@ -230,9 +228,6 @@ solaar
 spicetify-cli
 spotify
 sudo
-swaybg
-swaylock-effects-git
-swaylock-fancy-git
 swaync
 sysfsutils
 tesseract-data-chi_sim
@@ -284,7 +279,6 @@ woff2-font-awesome
 wofi
 wpa_supplicant
 xclip
-xdg-desktop-portal-gnome
 xf86-input-libinput
 xf86-video-amdgpu
 xfsprogs
