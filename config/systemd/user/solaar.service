@@ -1,0 +1,13 @@
+[Unit]
+Description=Solaar Logitech Manager
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/solaar --window=hide
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
