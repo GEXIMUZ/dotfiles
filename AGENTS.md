@@ -11,7 +11,7 @@
 - Explain briefly; no repeated system questions.
 
 ## Repos & paths
-- Main repo(s):
+- Main repo(s): https://github.com/GEXIMUZ/dotfiles-CachyOS-Hyprland-END3 (only repo to maintain)
 - Dotfiles repo: https://github.com/GEXIMUZ/dotfiles-CachyOS-Hyprland-END3
 - Config root(s) (e.g., ~/.config): ~/.config
 @@
