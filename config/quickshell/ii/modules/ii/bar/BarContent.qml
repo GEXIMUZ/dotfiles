@@ -69,7 +69,8 @@ Item { // Bar content region
 
         // Visual content
         ScrollHint {
-            reveal: barLeftSideMouseArea.hovered
+            reveal: Config.options.bar.showScrollHints && barLeftSideMouseArea.hovered
+            visible: Config.options.bar.showScrollHints
             icon: "light_mode"
             tooltipText: Translation.tr("Scroll to change brightness")
             side: "left"
@@ -176,7 +177,8 @@ Item { // Bar content region
 
         // Visual content
         ScrollHint {
-            reveal: barRightSideMouseArea.hovered
+            reveal: Config.options.bar.showScrollHints && barRightSideMouseArea.hovered
+            visible: Config.options.bar.showScrollHints
             icon: "volume_up"
             tooltipText: Translation.tr("Scroll to change volume")
             side: "right"
