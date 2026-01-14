@@ -8,7 +8,7 @@ if status is-interactive # Commands to run in interactive sessions can go here
 
     # Use Oh My Posh
     if command -v oh-my-posh >/dev/null
-        oh-my-posh init fish --config ~/.cache/oh-my-posh/themes/slimfat.omp.json | source
+        oh-my-posh init fish --config ~/.cache/oh-my-posh/themes/sonicboom_dark.omp.json | source
     end
     if test -f ~/.local/state/quickshell/user/generated/terminal/sequences.txt
         cat ~/.local/state/quickshell/user/generated/terminal/sequences.txt
