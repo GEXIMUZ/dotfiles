@@ -47,15 +47,14 @@ Item { // Bar content region
         border.color: Appearance.colors.colLayer0Border
     }
 
-    FocusedScrollMouseArea { // Left side | scroll to change brightness
-        id: barLeftSideMouseArea
+    Item {
+        id: mainAnchorLayout
+        anchors.fill: parent
 
-        anchors {
-            top: parent.top
-            bottom: parent.bottom
-            left: parent.left
-            right: middleSection.left
-        }
+        FocusedScrollMouseArea { // Left side | scroll to change brightness
+        id: barLeftSideMouseArea
+        anchors.left: parent.left
+        anchors.verticalCenter: parent.verticalCenter
         implicitWidth: leftSectionRowLayout.implicitWidth
         implicitHeight: Appearance.sizes.baseBarHeight
 
@@ -110,59 +109,69 @@ Item { // Bar content region
                 }
             }
 
-            BarGroup {
+            RowLayout {
+                spacing: 4
                 Layout.alignment: Qt.AlignVCenter
-                visible: root.useShortenedForm < 2
-                Media {
-                    Layout.fillWidth: true
+                Layout.fillWidth: false
+                Layout.preferredWidth: implicitWidth
+
+                BarGroup {
+                    Layout.alignment: Qt.AlignVCenter
+                    visible: root.useShortenedForm < 2
+                    Layout.fillWidth: false
+                    Layout.preferredWidth: implicitWidth
+                    Media {
+                        Layout.fillWidth: false
+                        Layout.preferredWidth: implicitWidth
+                    }
+                }
+
+                ActiveWindow {
+                    visible: root.useShortenedForm === 0
+                    Layout.rightMargin: Appearance.rounding.screenRounding
+                    Layout.fillWidth: false
+                    Layout.preferredWidth: implicitWidth
+                    Layout.fillHeight: false
                 }
             }
-
-            ActiveWindow {
-                visible: root.useShortenedForm === 0
-                Layout.rightMargin: Appearance.rounding.screenRounding
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-            }
         }
     }
 
-    Row { // Middle section
+        Item { // Middle section
         id: middleSection
-        anchors {
-            top: parent.top
-            bottom: parent.bottom
-            horizontalCenter: parent.horizontalCenter
-        }
-        spacing: 4
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: parent.verticalCenter
+        implicitWidth: middleRowLayout.implicitWidth
+        implicitHeight: middleRowLayout.implicitHeight
 
-        BarGroup {
-            anchors.verticalCenter: parent.verticalCenter
-            
-            ClockWidget {
-                showDate: (Config.options.bar.verbose && root.useShortenedForm < 2)
-                Layout.alignment: Qt.AlignVCenter
-            }
+        RowLayout {
+            id: middleRowLayout
+            anchors.fill: parent
+            spacing: 4
 
-            // Weather
-            Loader {
-                active: Config.options.bar.weather.enable
+            BarGroup {
                 Layout.alignment: Qt.AlignVCenter
-                
-                sourceComponent: WeatherBar {}
+
+                ClockWidget {
+                    showDate: (Config.options.bar.verbose && root.useShortenedForm < 2)
+                    Layout.alignment: Qt.AlignVCenter
+                }
+
+                // Weather
+                Loader {
+                    active: Config.options.bar.weather.enable
+                    Layout.alignment: Qt.AlignVCenter
+
+                    sourceComponent: WeatherBar {}
+                }
             }
         }
     }
 
-    FocusedScrollMouseArea { // Right side | scroll to change volume
+        FocusedScrollMouseArea { // Right side | scroll to change volume
         id: barRightSideMouseArea
-
-        anchors {
-            top: parent.top
-            bottom: parent.bottom
-            left: middleSection.right
-            right: parent.right
-        }
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
         implicitWidth: rightSectionRowLayout.implicitWidth
         implicitHeight: Appearance.sizes.baseBarHeight
 
@@ -309,10 +318,7 @@ Item { // Bar content region
                 Layout.alignment: Qt.AlignVCenter
             }
 
-            Item {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-            }
         }
+    }
     }
 }

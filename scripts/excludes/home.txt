@@ -1,0 +1,24 @@
+# Home snapshot excludes (rsync patterns, relative to $HOME)
+Downloads/
+Various/docker/
+.cache/
+.local/share/Trash/
+.local/share/Trash-*/
+.local/share/Steam/
+.steam/
+.local/share/lutris/
+.local/share/heroic/
+.local/share/Bottles/
+.local/share/itch/
+.local/share/legendary/
+.local/share/PrismLauncher/
+.local/share/PlayOnLinux/
+.local/share/wineprefixes/
+.wine/
+.local/share/SteamVR/
+.local/share/Proton/
+.var/app/com.valvesoftware.Steam/
+.var/app/net.lutris.Lutris/
+.var/app/com.heroicgameslauncher.hgl/
+.var/app/com.usebottles.bottles/
+Various/dotfiles/

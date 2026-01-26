@@ -1,0 +1,13 @@
+# Package excludes (one per line, exact package name)
+steam
+steam-native-runtime
+steam-runtime
+lutris
+heroic-games-launcher
+bottles
+wine
+wine-gecko
+wine-mono
+protonup-qt
+minecraft-launcher
+prismlauncher

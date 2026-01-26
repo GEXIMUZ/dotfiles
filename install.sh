@@ -22,6 +22,28 @@ fi
 echo "Installing packages..."
 yay -S --needed - < "$ROOT_DIR/packages.txt"
 
+# Full restore if a home snapshot exists
+if [ -d "$ROOT_DIR/home" ]; then
+    echo "Restoring full home snapshot..."
+    "$ROOT_DIR/scripts/restore-full.sh"
+else
+    # Copy configs
+    echo "Restoring configurations..."
+    mkdir -p "$HOME/.config"
+    cp -a "$ROOT_DIR/config/." "$HOME/.config/"
+
+    # Restore shell configs
+    cp -a "$ROOT_DIR/.bashrc" "$HOME/.bashrc" 2>/dev/null || true
+    cp -a "$ROOT_DIR/.profile" "$HOME/.profile" 2>/dev/null || true
+    if [ -f "$ROOT_DIR/.zshrc" ]; then cp -a "$ROOT_DIR/.zshrc" "$HOME/.zshrc"; fi
+    if [ -f "$ROOT_DIR/.bash_profile" ]; then cp -a "$ROOT_DIR/.bash_profile" "$HOME/.bash_profile"; fi
+
+    # Restore local share (fonts, icons)
+    echo "Restoring fonts and icons..."
+    mkdir -p "$HOME/.local/share"
+    cp -a "$ROOT_DIR/.local/share/." "$HOME/.local/share/"
+fi
+
 # Add user to expected groups
 EXPECTED_GROUPS=(
     sys network i2c docker nopasswdlogin rfkill users video storage lp input audio wheel
@@ -31,22 +53,6 @@ for grp in "${EXPECTED_GROUPS[@]}"; do
         sudo usermod -aG "$grp" "$USER"
     fi
 done
-
-# Copy configs
-echo "Restoring configurations..."
-mkdir -p "$HOME/.config"
-cp -a "$ROOT_DIR/config/." "$HOME/.config/"
-
-# Restore shell configs
-cp -a "$ROOT_DIR/.bashrc" "$HOME/.bashrc" 2>/dev/null || true
-cp -a "$ROOT_DIR/.profile" "$HOME/.profile" 2>/dev/null || true
-if [ -f "$ROOT_DIR/.zshrc" ]; then cp -a "$ROOT_DIR/.zshrc" "$HOME/.zshrc"; fi
-if [ -f "$ROOT_DIR/.bash_profile" ]; then cp -a "$ROOT_DIR/.bash_profile" "$HOME/.bash_profile"; fi
-
-# Restore local share (fonts, icons)
-echo "Restoring fonts and icons..."
-mkdir -p "$HOME/.local/share"
-cp -a "$ROOT_DIR/.local/share/." "$HOME/.local/share/"
 
 # Enable system services if available
 SYSTEM_UNITS=(

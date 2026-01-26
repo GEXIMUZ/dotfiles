@@ -228,7 +228,7 @@
         "hoverToReveal": true,
         "ignoredAppRegexes": [
         ],
-        "monochromeIcons": true,
+        "monochromeIcons": false,
         "pinnedApps": [
             "org.kde.dolphin",
             "kitty.desktop"

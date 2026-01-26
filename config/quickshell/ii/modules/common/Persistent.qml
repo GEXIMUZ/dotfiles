@@ -137,7 +137,7 @@ Singleton {
                 }
                 property JsonObject notes: JsonObject {
                     property bool pinned: false
-                    property bool clickthrough: true
+                    property bool clickthrough: false
                     property real x: 1400
                     property real y: 42
                     property real width: 460

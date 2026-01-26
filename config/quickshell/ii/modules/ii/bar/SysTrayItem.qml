@@ -12,6 +12,17 @@ MouseArea {
     id: root
     required property SystemTrayItem item
     property bool targetMenuOpen: false
+    readonly property string resolvedIcon: {
+        const raw = root.item.icon;
+        const idLower = (root.item.id || "").toLowerCase();
+        const titleLower = (root.item.title || "").toLowerCase();
+        const isSolaar = idLower.includes("solaar") || titleLower.includes("solaar");
+        if (isSolaar) {
+            if (!raw || raw.startsWith("image://statusicon/"))
+                return "solaar-symbolic";
+        }
+        return raw;
+    }
 
     signal menuOpened(qsWindow: var)
     signal menuClosed()
@@ -64,7 +75,7 @@ MouseArea {
     IconImage {
         id: trayIcon
         visible: !Config.options.tray.monochromeIcons
-        source: root.item.icon
+        source: root.resolvedIcon
         anchors.centerIn: parent
         width: parent.width
         height: parent.height

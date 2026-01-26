@@ -31,7 +31,7 @@ Singleton {
 
     Process {
         id: detectDownloadProc
-        command: ["bash", "-c", "pidof curl wget aria2c yt-dlp || ls ~/Downloads | grep -E '\.crdownload$|\.part$'"]
+        command: ["bash", "-c", "pidof curl wget aria2c yt-dlp || find \"$HOME/Downloads\" -maxdepth 1 -type f \\( -name '*.crdownload' -o -name '*.part' \\) -mmin -2 -print -quit 2>/dev/null | grep -q ."]
         onExited: (exitCode, exitStatus) => {
             root.downloadRunning = (exitCode === 0);
         }

@@ -175,12 +175,10 @@ Item {
                                         color: ColorUtils.transparentize(Appearance.colors.colSurfaceContainer)
                                         radius: Appearance.rounding.small
                                         margin: 5
-                                        StyledText {
-                                            Layout.fillWidth: true
-                                            font.pixelSize: Appearance.font.pixelSize.small
-                                            text: windowButton.modelData?.title
-                                            elide: Text.ElideRight
-                                            color: Appearance.m3colors.m3onSurface
+                                        IconImage {
+                                            anchors.centerIn: parent
+                                            source: Quickshell.iconPath(AppSearch.guessIcon(windowButton.modelData?.appId), "image-missing")
+                                            implicitSize: Appearance.font.pixelSize.normal
                                         }
                                     }
                                     GroupButton {
